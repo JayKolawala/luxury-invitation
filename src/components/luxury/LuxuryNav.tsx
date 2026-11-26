@@ -3,6 +3,7 @@ import { AnimatePresence, motion, useScroll, useSpring } from 'framer-motion';
 import { Menu, Share2, Volume2, VolumeX, X } from 'lucide-react';
 import type { WeddingConfig } from '../../types/wedding';
 import type { AudioStatus } from '../../hooks/useLuxuryAudio';
+import { HeaderCrestSeal } from './LuxuryOrnaments';
 
 interface LuxuryNavProps {
   config: WeddingConfig;
@@ -51,16 +52,24 @@ export const LuxuryNav: React.FC<LuxuryNavProps> = ({
         }`}
       >
         <div className="mx-auto flex max-w-7xl items-center justify-between px-5 sm:px-8">
-          {/* Brand Monogram */}
+          {/* Brand Monogram & Editorial Lockup */}
           <a
             href="#hero"
-            className="flex items-center gap-3 focus:outline-none focus-visible:ring-1 focus-visible:ring-luxury-accent"
+            aria-label={`${config.couple.partner1First} and ${config.couple.partner2First} — Return to top`}
+            className="group flex min-w-0 items-center gap-3 rounded-sm pr-1 focus:outline-none focus-visible:ring-1 focus-visible:ring-luxury-accent"
           >
-            <span className="flex h-9 w-9 items-center justify-center rounded-full border border-luxury-accent/70 font-crest text-[11px] tracking-[0.12em] text-luxury-accent">
-              {config.couple.monogram}
-            </span>
-            <span className="hidden font-serif text-lg tracking-wide sm:inline">
-              {config.couple.partner1First} &amp; {config.couple.partner2First}
+            <HeaderCrestSeal monogram={config.couple.monogram} />
+
+            <span className="flex min-w-0 flex-col">
+              <span className="truncate font-serif text-[16px] font-medium tracking-[0.04em] leading-tight transition-colors duration-300 group-hover:text-luxury-accent sm:text-[19px]">
+                {config.couple.partner1First}
+                <span className="mx-1.5 font-serif font-normal italic text-luxury-accent">&amp;</span>
+                {config.couple.partner2First}
+              </span>
+              <span className="mt-0.5 hidden items-center gap-1.5 font-sans text-[9px] font-medium uppercase tracking-[0.26em] opacity-75 sm:inline-flex">
+                <span className="h-px w-3 bg-luxury-accent/60" aria-hidden="true" />
+                <span>{config.couple.weddingDateDisplay}</span>
+              </span>
             </span>
           </a>
 
@@ -127,33 +136,33 @@ export const LuxuryNav: React.FC<LuxuryNavProps> = ({
           style={{ scaleX }}
           className="absolute bottom-0 left-0 right-0 h-[1.5px] origin-left bg-luxury-accent"
         />
-      </header>
 
-      {/* Mobile Menu Drawer */}
-      <AnimatePresence>
-        {mobileMenuOpen && (
-          <motion.div
-            initial={{ opacity: 0, y: -12 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -12 }}
-            transition={{ duration: 0.28 }}
-            className="fixed inset-x-0 top-[62px] z-30 border-b border-luxury-border bg-luxury-bg/95 px-6 py-6 backdrop-blur-lg lg:hidden"
-          >
-            <nav className="flex flex-col space-y-4">
-              {navLinks.map((link) => (
-                <a
-                  key={link.href}
-                  href={link.href}
-                  onClick={() => setMobileMenuOpen(false)}
-                  className="border-b border-luxury-border-subtle pb-2.5 font-serif text-xl text-luxury-text transition-colors hover:text-luxury-accent"
-                >
-                  {link.label}
-                </a>
-              ))}
-            </nav>
-          </motion.div>
-        )}
-      </AnimatePresence>
+        {/* Mobile Menu Drawer */}
+        <AnimatePresence>
+          {mobileMenuOpen && (
+            <motion.div
+              initial={{ opacity: 0, y: -12 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -12 }}
+              transition={{ duration: 0.28 }}
+              className="absolute inset-x-0 top-full z-30 border-b border-luxury-border bg-luxury-bg/95 px-6 py-6 text-luxury-text backdrop-blur-lg lg:hidden"
+            >
+              <nav className="flex flex-col space-y-4">
+                {navLinks.map((link) => (
+                  <a
+                    key={link.href}
+                    href={link.href}
+                    onClick={() => setMobileMenuOpen(false)}
+                    className="border-b border-luxury-border-subtle pb-2.5 font-serif text-xl text-luxury-text transition-colors hover:text-luxury-accent"
+                  >
+                    {link.label}
+                  </a>
+                ))}
+              </nav>
+            </motion.div>
+          )}
+        </AnimatePresence>
+      </header>
     </>
   );
 };

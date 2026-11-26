@@ -122,6 +122,104 @@ export const WeddingMonogram: React.FC<MonogramProps> = ({
   );
 };
 
+interface HeaderCrestSealProps {
+  monogram: string;
+  className?: string;
+}
+
+/**
+ * Miniature royal crest seal crafted specifically for the fixed header bar,
+ * adapting its inner geometry to the active luxury theme ornament style.
+ */
+export const HeaderCrestSeal: React.FC<HeaderCrestSealProps> = ({
+  monogram,
+  className = '',
+}) => {
+  const { ornamentStyle } = useLuxuryTheme();
+  const match = monogram.trim().match(/^([^\s&]+)\s*&\s*([^\s&]+)$/);
+
+  return (
+    <span
+      className={`relative inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-luxury-accent/[0.08] text-luxury-accent transition-transform duration-500 ease-out group-hover:scale-105 ${className}`}
+      aria-hidden="true"
+    >
+      {/* Subtle radial sheen on hover */}
+      <span className="pointer-events-none absolute inset-1 rounded-full bg-luxury-accent/10 opacity-0 blur-[2px] transition-opacity duration-500 group-hover:opacity-100" />
+
+      <svg viewBox="0 0 48 48" fill="none" className="absolute inset-0 h-full w-full">
+        {/* Outer fine seal ring */}
+        <circle
+          cx="24"
+          cy="24"
+          r="22"
+          stroke="currentColor"
+          strokeWidth="0.9"
+          strokeOpacity="0.72"
+        />
+        {/* Delicate beaded inner halo */}
+        <circle
+          cx="24"
+          cy="24"
+          r="19.2"
+          stroke="currentColor"
+          strokeWidth="0.55"
+          strokeOpacity="0.35"
+          strokeDasharray="1.5 2.5"
+        />
+
+        {/* Theme-matched inner frame */}
+        {ornamentStyle === 'art-deco-filigree' ? (
+          <polygon
+            points="24,4.5 43.5,24 24,43.5 4.5,24"
+            stroke="currentColor"
+            strokeWidth="0.7"
+            strokeOpacity="0.42"
+            className="origin-center transition-transform duration-700 group-hover:rotate-45"
+          />
+        ) : ornamentStyle === 'mughal-arch' || ornamentStyle === 'royal-jaali' ? (
+          <path
+            d="M24 5.5 C30.5 10.5, 38.5 14.5, 38.5 25 C38.5 34.5, 31.5 40.5, 24 42.5 C16.5 40.5, 9.5 34.5, 9.5 25 C9.5 14.5, 17.5 10.5, 24 5.5 Z"
+            stroke="currentColor"
+            strokeWidth="0.7"
+            strokeOpacity="0.45"
+          />
+        ) : (
+          <circle
+            cx="24"
+            cy="24"
+            r="16.8"
+            stroke="currentColor"
+            strokeWidth="0.6"
+            strokeOpacity="0.38"
+          />
+        )}
+
+        {/* Cardinal diamond jewel accents */}
+        <polygon points="24,1 25.3,2.5 24,4 22.7,2.5" fill="currentColor" opacity="0.9" />
+        <polygon points="24,44 25.3,45.5 24,47 22.7,45.5" fill="currentColor" opacity="0.9" />
+        <polygon points="1,24 2.5,22.7 4,24 2.5,25.3" fill="currentColor" opacity="0.9" />
+        <polygon points="44,24 45.5,22.7 47,24 45.5,25.3" fill="currentColor" opacity="0.9" />
+      </svg>
+
+      {match ? (
+        <span className="relative flex h-6 w-6 items-center justify-center select-none leading-none">
+          <span className="absolute left-[2px] top-[1px] font-crest text-[11px] font-semibold tracking-normal">
+            {match[1]}
+          </span>
+          <span className="font-serif text-[10px] italic text-luxury-accent/80">&amp;</span>
+          <span className="absolute bottom-[1px] right-[2px] font-crest text-[11px] font-semibold tracking-normal">
+            {match[2]}
+          </span>
+        </span>
+      ) : (
+        <span className="relative select-none font-crest text-[10px] font-semibold tracking-[0.1em]">
+          {monogram}
+        </span>
+      )}
+    </span>
+  );
+};
+
 interface RoyalDividerProps {
   className?: string;
   tone?: 'theme' | 'light';
