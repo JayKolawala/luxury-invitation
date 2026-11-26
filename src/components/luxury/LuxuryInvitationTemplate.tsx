@@ -17,13 +17,11 @@ import { ClosingSection } from './ClosingSection';
 interface LuxuryInvitationTemplateProps {
   config: WeddingConfig;
   openingReplayKey?: number;
-  onOpenAtelier: () => void;
 }
 
 export const LuxuryInvitationTemplate: React.FC<LuxuryInvitationTemplateProps> = ({
   config,
   openingReplayKey = 0,
-  onOpenAtelier,
 }) => {
   const guestName = useMemo(() => {
     if (typeof window === 'undefined') return null;
@@ -100,7 +98,6 @@ export const LuxuryInvitationTemplate: React.FC<LuxuryInvitationTemplateProps> =
           config={config}
           audioStatus={audio.status}
           onToggleAudio={audio.toggle}
-          onOpenAtelier={onOpenAtelier}
           onShareWhatsApp={handleShareWhatsApp}
         />
 
