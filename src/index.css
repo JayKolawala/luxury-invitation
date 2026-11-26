@@ -4,23 +4,37 @@
 
 :root {
   --luxury-primary: #123b32;
+  --luxury-primary-rgb: 18 59 50;
   --luxury-secondary: #1e5546;
+  --luxury-secondary-rgb: 30 85 70;
   --luxury-bg: #101d19;
+  --luxury-bg-rgb: 16 29 25;
   --luxury-surface: #1a2a24;
+  --luxury-surface-rgb: 26 42 36;
   --luxury-surface-elevated: #22352e;
+  --luxury-surface-elevated-rgb: 34 53 46;
   --luxury-text: #f7f0e4;
+  --luxury-text-rgb: 247 240 228;
   --luxury-text-muted: #b6b1a5;
+  --luxury-text-muted-rgb: 182 177 165;
   --luxury-accent: #c8a45d;
+  --luxury-accent-rgb: 200 164 93;
   --luxury-accent-soft: rgba(200, 164, 93, 0.18);
   --luxury-border: rgba(200, 164, 93, 0.24);
   --luxury-border-subtle: rgba(247, 240, 228, 0.12);
   --luxury-contrast-on-accent: #111412;
+  --luxury-contrast-on-accent-rgb: 17 20 18;
   --luxury-contrast-on-primary: #faf5ee;
+  --luxury-contrast-on-primary-rgb: 250 245 238;
   --luxury-scrim: rgba(16, 29, 25, 0.66);
   --luxury-light-bg: #f4ede0;
+  --luxury-light-bg-rgb: 244 237 224;
   --luxury-light-surface: #faf5eb;
+  --luxury-light-surface-rgb: 250 245 235;
   --luxury-light-text: #162822;
+  --luxury-light-text-rgb: 22 40 34;
   --luxury-light-muted: #4b5e56;
+  --luxury-light-muted-rgb: 75 94 86;
   --luxury-light-border: rgba(18, 59, 50, 0.16);
 }
 

@@ -173,6 +173,11 @@ export function rgba(hex: string, alpha: number): string {
   return `rgba(${r}, ${g}, ${b}, ${alpha})`;
 }
 
+function rgbChannels(hex: string): string {
+  const { r, g, b } = hexToRgb(hex);
+  return `${r} ${g} ${b}`;
+}
+
 export function mixHex(hexA: string, hexB: string, weightB: number): string {
   const a = hexToRgb(hexA);
   const b = hexToRgb(hexB);
@@ -229,23 +234,37 @@ export function buildThemeCssVariables(
 
   return {
     '--luxury-primary': tokens.primary,
+    '--luxury-primary-rgb': rgbChannels(tokens.primary),
     '--luxury-secondary': tokens.secondary,
+    '--luxury-secondary-rgb': rgbChannels(tokens.secondary),
     '--luxury-bg': tokens.background,
+    '--luxury-bg-rgb': rgbChannels(tokens.background),
     '--luxury-surface': tokens.surface,
+    '--luxury-surface-rgb': rgbChannels(tokens.surface),
     '--luxury-surface-elevated': surfaceElevated,
+    '--luxury-surface-elevated-rgb': rgbChannels(surfaceElevated),
     '--luxury-text': tokens.text,
+    '--luxury-text-rgb': rgbChannels(tokens.text),
     '--luxury-text-muted': mutedText,
+    '--luxury-text-muted-rgb': rgbChannels(mutedText),
     '--luxury-accent': tokens.accent,
+    '--luxury-accent-rgb': rgbChannels(tokens.accent),
     '--luxury-accent-soft': rgba(tokens.accent, lightBase ? 0.14 : 0.18),
     '--luxury-border': rgba(tokens.accent, lightBase ? 0.28 : 0.24),
     '--luxury-border-subtle': rgba(tokens.text, 0.12),
     '--luxury-contrast-on-accent': contrastOnAccent,
+    '--luxury-contrast-on-accent-rgb': rgbChannels(contrastOnAccent),
     '--luxury-contrast-on-primary': contrastOnPrimary,
+    '--luxury-contrast-on-primary-rgb': rgbChannels(contrastOnPrimary),
     '--luxury-scrim': lightBase ? rgba('#1A1210', 0.56) : rgba(tokens.background, 0.66),
     '--luxury-light-bg': preset.editorialLight.background,
+    '--luxury-light-bg-rgb': rgbChannels(preset.editorialLight.background),
     '--luxury-light-surface': preset.editorialLight.surface,
+    '--luxury-light-surface-rgb': rgbChannels(preset.editorialLight.surface),
     '--luxury-light-text': preset.editorialLight.text,
+    '--luxury-light-text-rgb': rgbChannels(preset.editorialLight.text),
     '--luxury-light-muted': preset.editorialLight.muted,
+    '--luxury-light-muted-rgb': rgbChannels(preset.editorialLight.muted),
     '--luxury-light-border': preset.editorialLight.border,
   };
 }

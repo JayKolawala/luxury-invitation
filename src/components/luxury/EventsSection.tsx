@@ -86,7 +86,7 @@ const EventCard: React.FC<{
           </div>
         </div>
 
-        <p className="mt-5 flex-1 font-serif text-base leading-relaxed text-luxury-text/88 sm:text-lg">
+        <p className="mt-5 flex-1 font-serif text-base leading-relaxed text-luxury-text/[0.88] sm:text-lg">
           {event.description}
         </p>
 

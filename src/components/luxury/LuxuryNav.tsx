@@ -47,8 +47,8 @@ export const LuxuryNav: React.FC<LuxuryNavProps> = ({
       <header
         className={`fixed inset-x-0 top-0 z-40 transition-all duration-500 ${
           scrolled
-            ? 'border-b border-luxury-border bg-luxury-bg/88 py-3 backdrop-blur-md shadow-lg'
-            : 'bg-gradient-to-b from-black/55 to-transparent py-5 text-[#FAF5EC]'
+            ? 'border-b border-luxury-border bg-luxury-bg/[0.92] py-3 text-luxury-text backdrop-blur-md shadow-lg'
+            : 'bg-gradient-to-b from-black/60 via-black/25 to-transparent py-5 text-[#FAF5EC]'
         }`}
       >
         <div className="mx-auto flex max-w-7xl items-center justify-between px-5 sm:px-8">
